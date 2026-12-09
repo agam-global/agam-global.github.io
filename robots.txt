@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://agam-global.github.io/sitemap.xml
