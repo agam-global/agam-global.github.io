@@ -200,3 +200,10 @@ footer a+a{margin-inline-start:20px}
   body{padding-bottom:78px}
 }
 @media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}.linked{animation:none}.tile,.tile .dot{transition:none}}
+
+/* dial + facebook */
+.dial{display:inline-flex;align-items:center;justify-content:center;gap:6px;min-width:42px;min-height:42px;border-radius:10px;border:1px solid rgba(255,255,255,.28);color:#fff;text-decoration:none;flex:none}
+.bar .wrap .dial{margin-inline-start:-10px}
+.foot-links{display:flex;flex-wrap:wrap;gap:10px}
+.foot-links a{display:inline-flex;align-items:center;gap:8px;padding:9px 14px;border-radius:10px;border:1px solid currentColor;text-decoration:none;font-weight:600}
+@media (max-width:760px){.dock{grid-template-columns:1fr auto}.dock .dial{min-width:52px}}
