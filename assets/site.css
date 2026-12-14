@@ -195,7 +195,7 @@ footer a+a{margin-inline-start:20px}
   .steps{grid-template-columns:1fr;gap:34px}
   .steps li:not(:last-child)::after{top:65px;bottom:-27px;inset-inline:25px auto;height:auto;width:8px;background:linear-gradient(90deg,#8a641a 0 28%,#d9a941 28% 72%,#ffeaae 72%)}
   .steps li{padding-top:0;padding-inline-start:82px;min-height:58px}
-  .dock{display:grid;grid-template-columns:1.4fr 1fr;gap:8px;position:fixed;inset-inline:0;bottom:0;z-index:25;background:var(--navy);padding:10px 12px calc(10px + env(safe-area-inset-bottom));border-top:1px solid rgba(255,255,255,.16)}
+  .dock{display:grid;grid-template-columns:1fr;gap:8px;position:fixed;inset-inline:0;bottom:0;z-index:25;background:var(--navy);padding:10px 12px calc(10px + env(safe-area-inset-bottom));border-top:1px solid rgba(255,255,255,.16)}
   .dock .btn{padding:13px 10px}
   body{padding-bottom:78px}
 }
