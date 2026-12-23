@@ -20,7 +20,7 @@ button{font:inherit;padding:12px 20px;border-radius:10px;border:1.5px solid var(
 button:hover{box-shadow:inset 0 -3px 0 var(--gold)}
 button.s{background:#fff;color:var(--navy)}
 #out{word-break:break-all;background:#eef3f7;padding:10px;border-radius:8px;font-size:.9rem;direction:ltr;text-align:left}
-.n{color:#4d5b75;font-size:.92rem}
+fieldset{border:1px solid #d8dee9;border-radius:10px;margin:10px 0;padding:6px 12px 10px}legend{font-weight:700;color:#071226;padding:0 6px}.ck{display:flex;gap:10px;align-items:flex-start;font-weight:400;margin:6px 0}.ck input{width:18px;height:18px;margin-top:6px;flex:none;accent-color:#071226}.row2 button{margin-top:0}.n{color:#4d5b75;font-size:.92rem}
 </style>
 </head>
 <body><header class="top"><div><img src="../logo.svg" alt="AGAM"></div></header><div class="w">
@@ -28,7 +28,17 @@ button.s{background:#fff;color:var(--navy)}
 <p class="n">ממלאים את פרטי הלקוח והשירות, מקבלים קישור אישי לשליחה בוואטסאפ. פרטי הלקוח והסכום נשמרים בתוך הקישור עצמו (אחרי סימן #) ולא נשלחים לשרת.</p>
 <div class="c">
  <label>שם הלקוח</label><input id="n">
- <label>תיאור השירות</label><textarea id="s" rows="2">תמיכה טכנית מרחוק במחשב ובמכשירים הביתיים: איתור ותיקון תקלות תוכנה, הגדרות ורשת</textarea>
+<label>אילו שירותים כלולים בהסכם (סמנו)</label>
+<div id="svc">
+<fieldset><legend>תוכנות והתקנות</legend><label class="ck"><input type="checkbox" value="0"><span>התקנת והגדרת תוכנות (הרישיון באחריות הלקוח)</span></label><label class="ck"><input type="checkbox" value="1"><span>עדכוני Windows, דרייברים ותוכנות</span></label><label class="ck"><input type="checkbox" value="2"><span>הגדרת דוא"ל (Outlook, Gmail ואחרים) והעברת הגדרות</span></label><label class="ck"><input type="checkbox" value="3"><span>התקנה והגדרה של Office, Zoom, Teams וכלי עבודה</span></label><label class="ck"><input type="checkbox" value="4"><span>הגדרת גיבוי אוטומטי ובדיקתו</span></label></fieldset>
+<fieldset><legend>מדפסות, סורקים ופקס</legend><label class="ck"><input type="checkbox" value="5"><span>חיבור והתקנת מדפסת או סורק (כולל דרך הרשת וה-Wi-Fi)</span></label><label class="ck"><input type="checkbox" value="6"><span>פתרון תקלות הדפסה וסריקה</span></label><label class="ck"><input type="checkbox" value="7"><span>הגדרת פקס במחשב / פקס דיגיטלי</span></label></fieldset>
+<fieldset><legend>ביצועים וניקוי</legend><label class="ck"><input type="checkbox" value="8"><span>האצת המחשב: ניקוי תהליכי רקע ותוכנות עולות בהפעלה</span></label><label class="ck"><input type="checkbox" value="9"><span>ניקוי וכיוונון המחשב, קבצים זמניים ופינוי מקום</span></label><label class="ck"><input type="checkbox" value="10"><span>בדיקת הדיסק, שחרור מקום ובדיקת תקינות (שחזור מידע אינו מובטח)</span></label><label class="ck"><input type="checkbox" value="11"><span>ניקוי דפדפנים, תוספים והגדרות</span></label></fieldset>
+<fieldset><legend>אבטחה</legend><label class="ck"><input type="checkbox" value="12"><span>סריקה וניקוי וירוסים ותוכנות ריגול (ספיוור)</span></label><label class="ck"><input type="checkbox" value="13"><span>התקנה והגדרה של תוכנת אנטי וירוס והגנה</span></label><label class="ck"><input type="checkbox" value="14"><span>בדיקת הגדרות אבטחה, סיסמאות ועדכונים</span></label></fieldset>
+<fieldset><legend>רשת ואינטרנט</legend><label class="ck"><input type="checkbox" value="15"><span>הגדרת נתב ו-Wi-Fi מרחוק, ופתרון ניתוקים</span></label><label class="ck"><input type="checkbox" value="16"><span>חיבור מחשבים, טלוויזיה ומכשירים לרשת הביתית</span></label><label class="ck"><input type="checkbox" value="17"><span>הגדרת תיקיות משותפות ודיסק רשת</span></label></fieldset>
+<fieldset><legend>הגדרות כלליות</legend><label class="ck"><input type="checkbox" value="18"><span>הכנת מחשב חדש והעברת הנתונים מהישן</span></label><label class="ck"><input type="checkbox" value="19"><span>הדרכה ולמידה מרחוק על שימוש במחשב ובתוכנות</span></label><label class="ck"><input type="checkbox" value="20"><span>פתרון תקלות כלליות במחשב, בטלפון ובטאבלט בהדרכה מרחוק</span></label></fieldset>
+</div>
+<div class="row2"><button type="button" class="s" id="all">סימון הכל</button><button type="button" class="s" id="none">ניקוי</button></div>
+ <label>הערות או שירות נוסף (לא חובה)</label><textarea id="s" rows="2" placeholder="לדוגמה: פירוט מיוחד ללקוח"></textarea>
  <label>סכום (₪)</label><input id="a" inputmode="decimal" placeholder="לדוגמה 150">
  <label>יחידת חיוב</label>
  <select id="u"><option value="לשיחת תמיכה">לשיחת תמיכה</option><option value="לשעת עבודה">לשעת עבודה</option><option value="לחודש (מנוי)">לחודש (מנוי)</option><option value="חד פעמי">חד פעמי</option></select>
@@ -46,12 +56,16 @@ button.s{background:#fff;color:var(--navy)}
  <button id="cp">העתקה</button><a id="wa" target="_blank" rel="noopener"><button class="s" type="button">שליחה בוואטסאפ</button></a>
 </div>
 </div>
+<script src="services.js"></script>
 <script>
 function $(i){return document.getElementById(i)}
 function b64e(s){return btoa(unescape(encodeURIComponent(s))).replace(/\+/g,'-').replace(/\//g,'_').replace(/=+$/,'')}
+$('all').onclick=function(){document.querySelectorAll('#svc input').forEach(function(x){x.checked=true})};
+$('none').onclick=function(){document.querySelectorAll('#svc input').forEach(function(x){x.checked=false})};
 $('mk').onclick=function(){
-  var d={n:$('n').value.trim(),s:$('s').value.trim(),a:$('a').value.trim(),u:$('u').value,v:$('v').value,p:$('p').value,b:$('b').value.trim(),bn:$('bn').value.trim(),e:$('e').value};
-  if(!d.n||!d.s||!d.a||isNaN(parseFloat(d.a))){alert('נא למלא שם לקוח, תיאור שירות וסכום תקין');return}
+  var l=[].slice.call(document.querySelectorAll('#svc input:checked')).map(function(x){return +x.value});var d={n:$('n').value.trim(),l:l,s:$('s').value.trim(),a:$('a').value.trim(),u:$('u').value,v:$('v').value,p:$('p').value,b:$('b').value.trim(),bn:$('bn').value.trim(),e:$('e').value};
+  if(!d.n||(!d.s&&!l.length)||!d.a||isNaN(parseFloat(d.a))){alert('נא למלא שם לקוח, לסמן לפחות שירות אחד (או להוסיף הערה) ולהזין סכום תקין');return}
+  if(!d.s)delete d.s; if(!l.length)delete d.l;
   if(!d.e)delete d.e;
   var base=location.href.replace(/make\.html.*$/,'');
   var url=base+'#d='+b64e(JSON.stringify(d));
