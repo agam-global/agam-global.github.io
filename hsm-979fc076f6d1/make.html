@@ -4,21 +4,27 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex, nofollow">
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Hebrew:wght@400;600;700&display=swap" rel="stylesheet">
 <title>יצירת קישור הסכם ללקוח</title>
 <style>
-body{margin:0;background:#f4f6f8;color:#16222e;font-family:Heebo,"Segoe UI",Arial,sans-serif;line-height:1.6}
-.w{max-width:620px;margin:0 auto;padding:20px 14px 60px}
-.c{background:#fff;border:1px solid #d9e0e6;border-radius:10px;padding:18px;margin:14px 0}
+:root{--navy:#071226;--gold:#d9a941}
+body{margin:0;background:#f3f5f9;color:#0d1a33;font-family:"IBM Plex Sans Hebrew","Segoe UI",Arial,sans-serif;line-height:1.65}
+.top{background:var(--navy);border-bottom:3px solid var(--gold)}.top div{max-width:640px;margin:0 auto;padding:14px 16px}.top img{height:36px;display:block}
+.w{max-width:640px;margin:0 auto;padding:10px 16px 60px}
+h1{font-size:1.35rem;color:var(--navy);margin:22px 0 4px}
+.c{background:#fff;border:1px solid #d8dee9;border-radius:12px;padding:20px;margin:16px 0}
 label{display:block;font-weight:600;margin:12px 0 4px}
-input,select,textarea{width:100%;padding:10px;border:1px solid #d9e0e6;border-radius:8px;font:inherit;background:#fff}
-button{font:inherit;padding:11px 18px;border-radius:8px;border:1px solid #0b5c8a;background:#0b5c8a;color:#fff;font-weight:600;cursor:pointer;margin:10px 8px 0 0}
-button.s{background:#fff;color:#0b5c8a}
+input,select,textarea{width:100%;padding:11px;border:1px solid #b9c4d4;border-radius:10px;font:inherit;background:#fff}
+input:focus,select:focus,textarea:focus,button:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+button{font:inherit;padding:12px 20px;border-radius:10px;border:1.5px solid var(--navy);background:var(--navy);color:#fff;font-weight:600;cursor:pointer;margin:12px 8px 0 0}
+button:hover{box-shadow:inset 0 -3px 0 var(--gold)}
+button.s{background:#fff;color:var(--navy)}
 #out{word-break:break-all;background:#eef3f7;padding:10px;border-radius:8px;font-size:.9rem;direction:ltr;text-align:left}
-.n{color:#5b6b79;font-size:.9rem}
+.n{color:#4d5b75;font-size:.92rem}
 </style>
 </head>
-<body><div class="w">
-<h1 style="font-size:1.3rem">יצירת קישור הסכם ללקוח</h1>
+<body><header class="top"><div><img src="../logo.svg" alt="AGAM"></div></header><div class="w">
+<h1>יצירת קישור הסכם ללקוח</h1>
 <p class="n">ממלאים את פרטי הלקוח והשירות, מקבלים קישור אישי לשליחה בוואטסאפ. פרטי הלקוח והסכום נשמרים בתוך הקישור עצמו (אחרי סימן #) ולא נשלחים לשרת.</p>
 <div class="c">
  <label>שם הלקוח</label><input id="n">
@@ -32,7 +38,6 @@ button.s{background:#fff;color:#0b5c8a}
  <select id="p"><option value="after">מיד בתום השירות</option><option value="before">לפני תחילת השירות</option><option value="week">עד 7 ימים מהשירות</option></select>
  <label>שם העסק בהסכם</label><input id="b" value="AGAM פתרונות תקשורת ותשתיות">
  <label>מספר עוסק / ח.פ. של העסק</label><input id="bn" inputmode="numeric" placeholder="יופיע בהסכם">
- <label>עיר סמכות שיפוט</label><input id="j" value="באר שבע">
  <label>הקישור תקף עד (תאריך, לא חובה)</label><input id="e" type="date">
  <button id="mk">יצירת קישור</button>
 </div>
@@ -45,7 +50,7 @@ button.s{background:#fff;color:#0b5c8a}
 function $(i){return document.getElementById(i)}
 function b64e(s){return btoa(unescape(encodeURIComponent(s))).replace(/\+/g,'-').replace(/\//g,'_').replace(/=+$/,'')}
 $('mk').onclick=function(){
-  var d={n:$('n').value.trim(),s:$('s').value.trim(),a:$('a').value.trim(),u:$('u').value,v:$('v').value,p:$('p').value,b:$('b').value.trim(),bn:$('bn').value.trim(),j:$('j').value.trim(),e:$('e').value};
+  var d={n:$('n').value.trim(),s:$('s').value.trim(),a:$('a').value.trim(),u:$('u').value,v:$('v').value,p:$('p').value,b:$('b').value.trim(),bn:$('bn').value.trim(),e:$('e').value};
   if(!d.n||!d.s||!d.a||isNaN(parseFloat(d.a))){alert('נא למלא שם לקוח, תיאור שירות וסכום תקין');return}
   if(!d.e)delete d.e;
   var base=location.href.replace(/make\.html.*$/,'');

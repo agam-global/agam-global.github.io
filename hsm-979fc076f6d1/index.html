@@ -4,44 +4,53 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex, nofollow">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Hebrew:wght@400;500;600;700&display=swap" rel="stylesheet">
 <title>הסכם שירות תמיכה מרחוק | AGAM</title>
 <style>
-:root{--ink:#16222e;--mut:#5b6b79;--line:#d9e0e6;--bg:#f4f6f8;--acc:#0b5c8a;--ok:#1b7f4b;--bad:#b3261e}
+:root{--navy:#071226;--ink:#0d1a33;--mut:#4d5b75;--line:#d8dee9;--bg:#f3f5f9;--gold:#d9a941;--gold-d:#8a641a;--ok:#1b7f4b;--bad:#b3261e}
 *{box-sizing:border-box}
-body{margin:0;background:var(--bg);color:var(--ink);font-family:Heebo,"Segoe UI",Arial,sans-serif;line-height:1.7}
-.wrap{max-width:760px;margin:0 auto;padding:18px 14px 60px}
-header{padding:14px 0 6px}
-header b{font-size:1.25rem}
-header span{display:block;color:var(--mut);font-size:.95rem}
-.card{background:#fff;border:1px solid var(--line);border-radius:10px;padding:18px 18px;margin:14px 0}
-h2{font-size:1.05rem;margin:18px 0 4px}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:"IBM Plex Sans Hebrew","Segoe UI",Arial,sans-serif;line-height:1.75;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+.top{background:var(--navy);border-bottom:3px solid var(--gold)}
+.top .in{max-width:780px;margin:0 auto;padding:16px 16px;display:flex;align-items:center;justify-content:space-between;gap:14px;flex-wrap:wrap}
+.top img{height:38px;display:block}
+.top span{color:#cdd8ee;font-size:.95rem}
+.wrap{max-width:780px;margin:0 auto;padding:6px 16px 60px}
+.title{margin:26px 0 6px}
+.title h1{margin:0;font-size:1.55rem;font-weight:700;color:var(--navy)}
+.title p{margin:2px 0 0;color:var(--mut)}
+.card{background:#fff;border:1px solid var(--line);border-radius:12px;padding:20px 22px;margin:16px 0;box-shadow:0 1px 2px rgba(7,18,38,.04)}
+h2{font-size:1.08rem;margin:20px 0 4px;color:var(--navy);font-weight:700}
 h2:first-child{margin-top:0}
+.card>h2:first-child{padding-bottom:8px;border-bottom:2px solid var(--gold);display:inline-block}
 p{margin:4px 0}
-.sum{display:grid;grid-template-columns:auto 1fr;gap:4px 14px}
+.sum{display:grid;grid-template-columns:auto 1fr;gap:6px 18px;margin:12px 0 0}
 .sum dt{color:var(--mut)}.sum dd{margin:0;font-weight:600}
-label{display:block;font-weight:600;margin:12px 0 4px}
-input[type=text],input[type=tel],input[type=email]{width:100%;padding:11px;border:1px solid var(--line);border-radius:8px;font:inherit;background:#fff}
-input:focus,button:focus-visible{outline:3px solid #9cc9e6;outline-offset:1px}
+label{display:block;font-weight:600;margin:14px 0 4px}
+input[type=text],input[type=tel],input[type=email]{width:100%;padding:12px;border:1px solid #b9c4d4;border-radius:10px;font:inherit;background:#fff}
+input:focus,button:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
 .chk{display:flex;gap:10px;align-items:flex-start;font-weight:400;margin:10px 0}
-.chk input{margin-top:7px;width:18px;height:18px;flex:none}
-#pad{width:100%;height:170px;border:2px dashed #9aa9b6;border-radius:8px;background:#fcfdfe;touch-action:none;display:block}
-.row{display:flex;gap:10px;flex-wrap:wrap;margin-top:8px}
-button{font:inherit;padding:11px 18px;border-radius:8px;border:1px solid var(--acc);background:#fff;color:var(--acc);cursor:pointer;font-weight:600}
-button.p{background:var(--acc);color:#fff}
+.chk input{margin-top:8px;width:18px;height:18px;flex:none;accent-color:var(--navy)}
+#pad{width:100%;height:180px;border:2px dashed #9aa9b6;border-radius:10px;background:#fcfdfe;touch-action:none;display:block}
+.row{display:flex;gap:10px;flex-wrap:wrap;margin-top:10px}
+button{font:inherit;padding:12px 20px;border-radius:10px;border:1.5px solid var(--navy);background:#fff;color:var(--navy);cursor:pointer;font-weight:600}
+button.p{background:var(--navy);color:#fff;border-color:var(--navy)}
+button.p:not(:disabled):hover{background:#0d1a33;box-shadow:inset 0 -3px 0 var(--gold)}
 button:disabled{opacity:.45;cursor:not-allowed}
 .err{color:var(--bad);font-size:.92rem;min-height:1.2em}
 .note{color:var(--mut);font-size:.9rem}
-.terms{max-height:340px;overflow:auto;border:1px solid var(--line);border-radius:8px;padding:12px 14px;background:#fcfdfe;font-size:.97rem}
-.seal{border:2px solid var(--ok);border-radius:10px;padding:14px;margin-top:14px;word-break:break-all;font-size:.9rem}
-.seal h3{margin:0 0 6px;color:var(--ok)}
+.terms{max-height:380px;overflow:auto;border:1px solid var(--line);border-radius:10px;padding:14px 18px;background:#fcfdfe;font-size:.97rem}
+.seal{border:2px solid var(--gold);background:#fffaf0;border-radius:12px;padding:16px;margin-top:14px;word-break:break-all;font-size:.92rem}
+.seal h3{margin:0 0 6px;color:var(--gold-d)}
 #sigimg{max-width:260px;border-bottom:1px solid var(--ink)}
+.foot{text-align:center;color:var(--mut);font-size:.85rem;margin-top:26px}
 .hide{display:none}
-@media print{body{background:#fff}.noprint{display:none!important}.card{border:0;padding:0}.terms{max-height:none;overflow:visible;border:0}}
+@media print{body{background:#fff}.noprint{display:none!important}.card{border:0;padding:0;box-shadow:none}.terms{max-height:none;overflow:visible;border:0}}
 </style>
 </head>
 <body>
+<header class="top"><div class="in"><img src="../logo.svg" alt="AGAM פתרונות תקשורת ותשתיות"><span>052-501-7472</span></div></header>
 <div class="wrap">
-<header><b>AGAM פתרונות תקשורת ותשתיות</b><span>הסכם שירות תמיכה טכנית מרחוק</span></header>
+<div class="title"><h1>הסכם שירות תמיכה טכנית מרחוק</h1><p>AGAM פתרונות תקשורת ותשתיות</p></div>
 
 <div id="bad" class="card hide"><b>הקישור אינו תקין או שפג תוקפו.</b><p>אנא פנו לעסק לקבלת קישור חדש: 052-501-7472</p></div>
 
@@ -91,6 +100,7 @@ button:disabled{opacity:.45;cursor:not-allowed}
   <p class="note noprint" id="sent"></p>
   <p class="note noprint">מומלץ לשמור את העותק החתום. העסק שומר העתק משלו.</p>
  </div>
+<p class="foot noprint">AGAM פתרונות תקשורת ותשתיות · 052-501-7472</p>
 </div>
 </div>
 
@@ -119,7 +129,6 @@ function terms(d){
   var vat=d.v==='incl'?'כולל מע"מ':(d.v==='excl'?'ללא מע"מ, שיתווסף כדין אם חל':'ללא מע"מ (עוסק פטור)');
   var pay={before:'לפני תחילת מתן השירות',after:'מיד בתום מתן השירות',week:'עד 7 ימים מתום מתן השירות'}[d.p]||'מיד בתום מתן השירות';
   var unit=d.u||'לפעולת שירות';
-  var venue=d.j||'באר שבע';
   var biz=d.b||BIZ_NAME; var bnum=d.bn?(' (מס\' עוסק/ח.פ. '+d.bn+')'):'';
   return [
    ['1. הצדדים', ['נותן השירות: '+biz+bnum+' ("העסק").','הלקוח: '+d.n+' ("הלקוח"), כפי שיופיעו פרטיו המלאים בחתימה להלן.']],
@@ -130,7 +139,7 @@ function terms(d){
    ['6. סודיות ופרטיות', ['העסק ישמור בסודיות כל מידע שנחשף אליו במהלך השירות ולא ישתמש בו לשום מטרה אחרת.','מסירת פרטי הזיהוי בהסכם (שם, מספר זהות, טלפון, דוא"ל) אינה חובה על פי דין, אך ללא מסירתם לא ניתן לחתום ולקבל את השירות.','הפרטים נאספים לצורך זיהוי הלקוח, הוכחת ההסכמה, מתן השירות וחיוב, וישמרו כל עוד נדרש לשם כך או על פי דין (כולל חובות ניהול ספרים). הם לא יימסרו לצד שלישי, אלא אם נדרש לפי דין או לשם גבייה.','העסק מתחייב שלאחר סיום השירות לא יעשה שום שימוש בפרטי הלקוח ובמידע שנחשף אליו, לא בפרטי הזיהוי ולא בחיבור, ולא ישתמש בהם לשיווק או לכל מטרה אחרת. החריג היחיד: שמירה בלבד של ההסכם וחשבונית ופרטי החיוב, כנדרש בדין (ניהול ספרים) ולצורך הוכחת ההסכם וגביית תשלום שלא שולם.','ללקוח הזכות לעיין במידע שנשמר עליו ולבקש תיקונו או מחיקתו, בכפוף לדין, בפנייה לעסק בטלפון 052-501-7472.']],
    ['7. חתימה אלקטרונית וראיות', ['הצדדים מסכימים שהסכם זה ייחתם באופן אלקטרוני, ושחתימה זו תחייב את הלקוח כחתימה בכתב יד, בהתאם לחוק חתימה אלקטרונית, התשס"א-2001, והוראות הדין הרלוונטיות.','בעת החתימה נשמרים: תוכן ההסכם בנוסח שהוצג, פרטי הלקוח, תמונת החתימה, מועד החתימה ופרטי המכשיר והדפדפן, וחתימת גיבוב (SHA-256) המאפשרת לוודא שהמסמך לא שונה לאחר החתימה.','הלקוח יכול לשמור או להדפיס עותק של ההסכם החתום מיד בתום החתימה.']],
    ['8. ביטול והפסקת השירות', ['כל צד רשאי להפסיק את ההתקשרות בהודעה לצד השני, ללא פגיעה בתשלום על שירות שכבר ניתן.','אין בהסכם זה כדי לגרוע מזכויות הלקוח לפי חוק הגנת הצרכן, התשמ"א-1981, לרבות הוראותיו בעניין עסקה מרחוק, ככל שחלות על ההתקשרות.']],
-   ['9. כללי', ['הסכם זה מהווה את מלוא ההסכמות בין הצדדים בנושא, ושינוי בו ייעשה בכתב בלבד.','הדין החל הוא הדין הישראלי. סמכות השיפוט הבלעדית נתונה לבתי המשפט המוסמכים בעיר '+venue+', ככל שהדין מאפשר.','הלקוח מאשר שניתנה לו הזדמנות לקרוא את ההסכם ולשאול שאלות לפני החתימה.']]
+   ['9. כללי', ['הסכם זה מהווה את מלוא ההסכמות בין הצדדים בנושא, ושינוי בו ייעשה בכתב בלבד.','על הסכם זה יחול הדין הישראלי.','הלקוח מאשר שניתנה לו הזדמנות לקרוא את ההסכם ולשאול שאלות לפני החתימה.']]
   ];
 }
 
