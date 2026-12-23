@@ -1,0 +1,209 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>הסכם שירות תמיכה מרחוק | AGAM</title>
+<style>
+:root{--ink:#16222e;--mut:#5b6b79;--line:#d9e0e6;--bg:#f4f6f8;--acc:#0b5c8a;--ok:#1b7f4b;--bad:#b3261e}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:Heebo,"Segoe UI",Arial,sans-serif;line-height:1.7}
+.wrap{max-width:760px;margin:0 auto;padding:18px 14px 60px}
+header{padding:14px 0 6px}
+header b{font-size:1.25rem}
+header span{display:block;color:var(--mut);font-size:.95rem}
+.card{background:#fff;border:1px solid var(--line);border-radius:10px;padding:18px 18px;margin:14px 0}
+h2{font-size:1.05rem;margin:18px 0 4px}
+h2:first-child{margin-top:0}
+p{margin:4px 0}
+.sum{display:grid;grid-template-columns:auto 1fr;gap:4px 14px}
+.sum dt{color:var(--mut)}.sum dd{margin:0;font-weight:600}
+label{display:block;font-weight:600;margin:12px 0 4px}
+input[type=text],input[type=tel],input[type=email]{width:100%;padding:11px;border:1px solid var(--line);border-radius:8px;font:inherit;background:#fff}
+input:focus,button:focus-visible{outline:3px solid #9cc9e6;outline-offset:1px}
+.chk{display:flex;gap:10px;align-items:flex-start;font-weight:400;margin:10px 0}
+.chk input{margin-top:7px;width:18px;height:18px;flex:none}
+#pad{width:100%;height:170px;border:2px dashed #9aa9b6;border-radius:8px;background:#fcfdfe;touch-action:none;display:block}
+.row{display:flex;gap:10px;flex-wrap:wrap;margin-top:8px}
+button{font:inherit;padding:11px 18px;border-radius:8px;border:1px solid var(--acc);background:#fff;color:var(--acc);cursor:pointer;font-weight:600}
+button.p{background:var(--acc);color:#fff}
+button:disabled{opacity:.45;cursor:not-allowed}
+.err{color:var(--bad);font-size:.92rem;min-height:1.2em}
+.note{color:var(--mut);font-size:.9rem}
+.terms{max-height:340px;overflow:auto;border:1px solid var(--line);border-radius:8px;padding:12px 14px;background:#fcfdfe;font-size:.97rem}
+.seal{border:2px solid var(--ok);border-radius:10px;padding:14px;margin-top:14px;word-break:break-all;font-size:.9rem}
+.seal h3{margin:0 0 6px;color:var(--ok)}
+#sigimg{max-width:260px;border-bottom:1px solid var(--ink)}
+.hide{display:none}
+@media print{body{background:#fff}.noprint{display:none!important}.card{border:0;padding:0}.terms{max-height:none;overflow:visible;border:0}}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header><b>AGAM פתרונות תקשורת ותשתיות</b><span>הסכם שירות תמיכה טכנית מרחוק</span></header>
+
+<div id="bad" class="card hide"><b>הקישור אינו תקין או שפג תוקפו.</b><p>אנא פנו לעסק לקבלת קישור חדש: 052-501-7472</p></div>
+
+<div id="main" class="hide">
+ <div class="card">
+  <h2>פרטי ההסכם</h2>
+  <dl class="sum" id="sum"></dl>
+ </div>
+
+ <div class="card">
+  <h2>תנאי ההסכם</h2>
+  <p class="note">נא לקרוא עד הסוף לפני החתימה.</p>
+  <div class="terms" id="terms" tabindex="0"></div>
+ </div>
+
+ <form class="card noprint" id="form" novalidate>
+  <h2>פרטי הלקוח וחתימה</h2>
+  <label for="nm">שם מלא</label>
+  <input type="text" id="nm" autocomplete="name">
+  <label for="idn">מספר תעודת זהות (לעסק: ח.פ. / מספר עוסק)</label>
+  <input type="text" id="idn" inputmode="numeric" autocomplete="off" maxlength="9">
+  <div class="err" id="eid"></div>
+  <label for="ph">טלפון</label>
+  <input type="tel" id="ph" autocomplete="tel">
+  <label for="em">דוא"ל (לא חובה, לקבלת העתק)</label>
+  <input type="email" id="em" autocomplete="email">
+
+  <label>חתימה (בעזרת האצבע או העכבר)</label>
+  <canvas id="pad"></canvas>
+  <div class="row"><button type="button" id="clr">נקה חתימה</button></div>
+
+  <label class="chk"><input type="checkbox" id="c1"><span>קראתי והבנתי את כל תנאי ההסכם ואני מסכים/ה להם.</span></label>
+  <label class="chk"><input type="checkbox" id="c2"><span>אני מסכים/ה שהעסק יתחבר למחשב שלי מרחוק בזמן ההתחברות שאזום, ובמסגרת השירות בלבד, כמפורט בהסכם.</span></label>
+  <label class="chk"><input type="checkbox" id="c3"><span>אני מסכים/ה שחתימה אלקטרונית זו מחייבת אותי כחתימה בכתב יד, ושפרטיי יישמרו כמפורט בסעיף הפרטיות.</span></label>
+  <div class="err" id="ef"></div>
+  <div class="row"><button class="p" type="submit" id="go">חתימה על ההסכם</button></div>
+ </form>
+
+ <div id="done" class="card hide">
+  <h2>ההסכם נחתם. תודה!</h2>
+  <div class="seal" id="seal"></div>
+  <div class="row noprint">
+   <button class="p" id="pr">שמירה כ-PDF / הדפסה</button>
+   <button id="dl">הורדת קובץ אישור (JSON)</button>
+   <a id="wa" target="_blank" rel="noopener"><button type="button">שליחת אישור לעסק בוואטסאפ</button></a>
+  </div>
+  <p class="note noprint" id="sent"></p>
+  <p class="note noprint">מומלץ לשמור את העותק החתום. העסק שומר העתק משלו.</p>
+ </div>
+</div>
+</div>
+
+<script>
+// ---- הגדרות ----
+// כתובת לשמירה אוטומטית של ההסכם החתום אצל העסק (אופציונלי). השאירו ריק אם אין.
+var ENDPOINT = "";
+var BIZ_PHONE_WA = "972525017472";
+var BIZ_NAME = "AGAM פתרונות תקשורת ותשתיות";
+
+function b64d(s){s=s.replace(/-/g,'+').replace(/_/g,'/');while(s.length%4)s+='=';return decodeURIComponent(escape(atob(s)));}
+function $(i){return document.getElementById(i)}
+function idOK(v){ if(!/^\d{5,9}$/.test(v))return false; v=("000000000"+v).slice(-9); var s=0;for(var i=0;i<9;i++){var n=+v[i]*(i%2?2:1);if(n>9)n-=9;s+=n}return s%10===0; }
+
+var D=null;
+try{
+  var h=location.hash.replace(/^#/,'');
+  var m=h.match(/(?:^|&)d=([^&]+)/);
+  if(m) D=JSON.parse(b64d(m[1]));
+}catch(e){D=null}
+var now=new Date();
+if(!D||!D.n||!D.a||!D.s||(D.e&&new Date(D.e+'T23:59:59')<now)){ $('bad').classList.remove('hide'); }
+else init();
+
+function terms(d){
+  var vat=d.v==='incl'?'כולל מע"מ':(d.v==='excl'?'ללא מע"מ, שיתווסף כדין אם חל':'ללא מע"מ (עוסק פטור)');
+  var pay={before:'לפני תחילת מתן השירות',after:'מיד בתום מתן השירות',week:'עד 7 ימים מתום מתן השירות'}[d.p]||'מיד בתום מתן השירות';
+  var unit=d.u||'לפעולת שירות';
+  var venue=d.j||'באר שבע';
+  var biz=d.b||BIZ_NAME; var bnum=d.bn?(' (מס\' עוסק/ח.פ. '+d.bn+')'):'';
+  return [
+   ['1. הצדדים', ['נותן השירות: '+biz+bnum+' ("העסק").','הלקוח: '+d.n+' ("הלקוח"), כפי שיופיעו פרטיו המלאים בחתימה להלן.']],
+   ['2. השירות', ['העסק יספק ללקוח שירות תמיכה טכנית מרחוק, כמתואר: '+d.s+'.','השירות ניתן בתיאום מראש, בשעות שיוסכמו בין הצדדים, באמצעות תוכנת שליטה מרחוק שהלקוח יפעיל בעצמו.','העסק יפעל במקצועיות ובמאמץ סביר לפתור את התקלה, אך אינו מתחייב לתוצאה מסוימת ולא לפתרון כל תקלה. תקלות חומרה, תקלות אצל ספק האינטרנט או התקשורת ותקלות שאינן ניתנות לפתרון מרחוק אינן מובטחות במסגרת השירות, ועשויות לדרוש ביקור במקום או גורם אחר.']],
+   ['3. התמורה ותנאי תשלום', ['התמורה: '+d.a+' ₪ '+unit+', '+vat+'.','התשלום יבוצע '+pay+', באמצעי התשלום שיוסכם עם העסק.','איחור בתשלום יזכה את העסק בריבית והפרשי הצמדה כחוק. העסק רשאי להפסיק מתן שירות נוסף עד להסדרת החוב.','כל שירות נוסף מעבר למתואר בסעיף 2 יינתן בהסכמת הלקוח ובתמורה שתוסכם מראש.']],
+   ['4. ההתחברות מרחוק והסכמת הלקוח', ['ההתחברות תתבצע רק ביוזמת הלקוח ובאישורו בכל פעם, והלקוח יהיה נוכח ליד המכשיר במהלך ההתחברות, אלא אם הסכים אחרת במפורש.','העסק יגש אך ורק למה שדרוש לביצוע השירות, לא יפתח ולא יעתיק קבצים אישיים, תמונות, מסמכים, הודעות או סיסמאות שאינם נחוצים לתיקון, ולא יתקין תוכנה בלי להסביר ולקבל הסכמת הלקוח.','העסק לא יבקש מהלקוח למסור סיסמאות לחשבונות בנק, אשראי או חשבונות אישיים. אם נדרשת הזנת סיסמה, הלקוח יזין אותה בעצמו.','הלקוח רשאי להפסיק את ההתחברות בכל רגע על ידי סגירת תוכנת השליטה מרחוק. בתום הטיפול יוסר הקישור, והלקוח רשאי להסיר את התוכנה מהמחשב.','העסק מתחייב שלאחר סיום השירות לא יתחבר למכשיר של הלקוח שוב, לא ישאיר גישה קבועה או נסתרת, ולא ישתמש בחיבור בשום אופן. התחברות נוספת תתאפשר רק בהתאם לאישור חדש ומפורש של הלקוח בכל פעם.','הלקוח מצהיר שהוא הבעלים או המורשה להפעיל את המכשיר, ושהתוכנות המותקנות בו חוקיות ברשיון.']],
+   ['5. גיבוי נתונים ואחריות', ['מומלץ שהלקוח יגבה את המידע החשוב שלו לפני כל טיפול. אחריות הגיבוי היא על הלקוח.','העסק לא יישא באחריות לאובדן מידע או לנזק עקיף או תוצאתי, אלא אם נגרמו בכוונה או ברשלנות חמורה של העסק, ובכפוף לדין שאינו ניתן להתנאה.','בכל מקרה, אחריות העסק, ככל שתקום, תוגבל לסכום ששולם בפועל עבור השירות הספציפי שבגינו נתבעה, ככל שהדין מתיר זאת.']],
+   ['6. סודיות ופרטיות', ['העסק ישמור בסודיות כל מידע שנחשף אליו במהלך השירות ולא ישתמש בו לשום מטרה אחרת.','מסירת פרטי הזיהוי בהסכם (שם, מספר זהות, טלפון, דוא"ל) אינה חובה על פי דין, אך ללא מסירתם לא ניתן לחתום ולקבל את השירות.','הפרטים נאספים לצורך זיהוי הלקוח, הוכחת ההסכמה, מתן השירות וחיוב, וישמרו כל עוד נדרש לשם כך או על פי דין (כולל חובות ניהול ספרים). הם לא יימסרו לצד שלישי, אלא אם נדרש לפי דין או לשם גבייה.','העסק מתחייב שלאחר סיום השירות לא יעשה שום שימוש בפרטי הלקוח ובמידע שנחשף אליו, לא בפרטי הזיהוי ולא בחיבור, ולא ישתמש בהם לשיווק או לכל מטרה אחרת. החריג היחיד: שמירה בלבד של ההסכם וחשבונית ופרטי החיוב, כנדרש בדין (ניהול ספרים) ולצורך הוכחת ההסכם וגביית תשלום שלא שולם.','ללקוח הזכות לעיין במידע שנשמר עליו ולבקש תיקונו או מחיקתו, בכפוף לדין, בפנייה לעסק בטלפון 052-501-7472.']],
+   ['7. חתימה אלקטרונית וראיות', ['הצדדים מסכימים שהסכם זה ייחתם באופן אלקטרוני, ושחתימה זו תחייב את הלקוח כחתימה בכתב יד, בהתאם לחוק חתימה אלקטרונית, התשס"א-2001, והוראות הדין הרלוונטיות.','בעת החתימה נשמרים: תוכן ההסכם בנוסח שהוצג, פרטי הלקוח, תמונת החתימה, מועד החתימה ופרטי המכשיר והדפדפן, וחתימת גיבוב (SHA-256) המאפשרת לוודא שהמסמך לא שונה לאחר החתימה.','הלקוח יכול לשמור או להדפיס עותק של ההסכם החתום מיד בתום החתימה.']],
+   ['8. ביטול והפסקת השירות', ['כל צד רשאי להפסיק את ההתקשרות בהודעה לצד השני, ללא פגיעה בתשלום על שירות שכבר ניתן.','אין בהסכם זה כדי לגרוע מזכויות הלקוח לפי חוק הגנת הצרכן, התשמ"א-1981, לרבות הוראותיו בעניין עסקה מרחוק, ככל שחלות על ההתקשרות.']],
+   ['9. כללי', ['הסכם זה מהווה את מלוא ההסכמות בין הצדדים בנושא, ושינוי בו ייעשה בכתב בלבד.','הדין החל הוא הדין הישראלי. סמכות השיפוט הבלעדית נתונה לבתי המשפט המוסמכים בעיר '+venue+', ככל שהדין מאפשר.','הלקוח מאשר שניתנה לו הזדמנות לקרוא את ההסכם ולשאול שאלות לפני החתימה.']]
+  ];
+}
+
+function init(){
+  $('main').classList.remove('hide');
+  var sum=$('sum'); var rows=[['לקוח',D.n],['השירות',D.s],['תמורה',D.a+' ₪'+(D.u?' '+D.u:'')]];
+  if(D.e) rows.push(['תוקף הקישור עד',D.e]);
+  rows.forEach(function(r){var a=document.createElement('dt');a.textContent=r[0];var b=document.createElement('dd');b.textContent=r[1];sum.appendChild(a);sum.appendChild(b)});
+  var T=$('terms'); var T_ARR=terms(D);
+  T_ARR.forEach(function(sec){var h=document.createElement('h2');h.textContent=sec[0];T.appendChild(h);sec[1].forEach(function(t){var p=document.createElement('p');p.textContent=t;T.appendChild(p)})});
+  $('nm').value=D.n;
+
+  // חתימה
+  var cv=$('pad'),ctx=cv.getContext('2d'),draw=false,has=false;
+  function size(){var r=cv.getBoundingClientRect();var k=window.devicePixelRatio||1;cv.width=r.width*k;cv.height=r.height*k;ctx.scale(k,k);ctx.lineWidth=2.2;ctx.lineCap='round';ctx.strokeStyle='#0a1a2a';has=false}
+  size();
+  function pt(e){var r=cv.getBoundingClientRect();return[e.clientX-r.left,e.clientY-r.top]}
+  cv.addEventListener('pointerdown',function(e){draw=true;cv.setPointerCapture(e.pointerId);var p=pt(e);ctx.beginPath();ctx.moveTo(p[0],p[1])});
+  cv.addEventListener('pointermove',function(e){if(!draw)return;var p=pt(e);ctx.lineTo(p[0],p[1]);ctx.stroke();has=true;chk()});
+  ['pointerup','pointercancel'].forEach(function(n){cv.addEventListener(n,function(){draw=false})});
+  $('clr').onclick=function(){ctx.clearRect(0,0,cv.width,cv.height);has=false;chk()};
+
+  function chk(){ $('go').disabled=!(has&&$('c1').checked&&$('c2').checked&&$('c3').checked&&$('nm').value.trim().length>1&&idOK($('idn').value.trim())&&$('ph').value.trim().length>=9) }
+  ['nm','idn','ph','c1','c2','c3'].forEach(function(i){$(i).addEventListener('input',chk);$(i).addEventListener('change',chk)});
+  $('idn').addEventListener('blur',function(){var v=this.value.trim();$('eid').textContent=(v&&!idOK(v))?'מספר הזהות אינו תקין, נא לבדוק.':''});
+  $('go').disabled=true;
+
+  $('form').addEventListener('submit',async function(ev){
+    ev.preventDefault(); $('ef').textContent='';
+    if($('go').disabled)return;
+    var sig=cv.toDataURL('image/png');
+    var rec={
+      agreement:'AGAM-remote-support-v1',
+      business:D.b||BIZ_NAME,
+      terms:T_ARR,
+      terms_fields:D,
+      customer:{name:$('nm').value.trim(),id:$('idn').value.trim(),phone:$('ph').value.trim(),email:$('em').value.trim()},
+      consents:{read_terms:true,remote_access:true,e_signature_and_privacy:true},
+      signature_png:sig,
+      signed_at_iso:new Date().toISOString(),
+      timezone:Intl.DateTimeFormat().resolvedOptions().timeZone,
+      user_agent:navigator.userAgent,
+      language:navigator.language,
+      page:location.origin+location.pathname
+    };
+    var txt=JSON.stringify(rec);
+    var buf=await crypto.subtle.digest('SHA-256',new TextEncoder().encode(txt));
+    var hash=Array.from(new Uint8Array(buf)).map(function(b){return b.toString(16).padStart(2,'0')}).join('');
+    rec.sha256=hash;
+    finish(rec,sig,hash);
+  });
+}
+
+function finish(rec,sig,hash){
+  $('form').classList.add('hide'); $('done').classList.remove('hide');
+  var s=$('seal'); s.textContent='';
+  var h=document.createElement('h3'); h.textContent='אישור חתימה אלקטרונית'; s.appendChild(h);
+  [['לקוח',rec.customer.name],['ת.ז.',rec.customer.id],['טלפון',rec.customer.phone],['מועד החתימה',new Date(rec.signed_at_iso).toLocaleString('he-IL')+' ('+rec.timezone+')'],['מזהה מסמך (SHA-256)',hash]].forEach(function(r){var p=document.createElement('p');p.textContent=r[0]+': '+r[1];s.appendChild(p)});
+  var im=document.createElement('img'); im.id='sigimg'; im.src=sig; im.alt='חתימת הלקוח'; s.appendChild(im);
+  var blob=new Blob([JSON.stringify(rec,null,1)],{type:'application/json'});
+  $('dl').onclick=function(){var a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download='agam-agreement-'+hash.slice(0,10)+'.json';a.click()};
+  $('pr').onclick=function(){window.print()};
+  var msg='שלום, חתמתי על הסכם התמיכה מרחוק.\nשם: '+rec.customer.name+'\nמזהה מסמך: '+hash.slice(0,16)+'\nמועד: '+new Date(rec.signed_at_iso).toLocaleString('he-IL');
+  $('wa').href='https://wa.me/'+BIZ_PHONE_WA+'?text='+encodeURIComponent(msg);
+  document.getElementById('terms').closest('.card').scrollIntoView();
+  if(ENDPOINT){
+    fetch(ENDPOINT,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(rec)})
+      .then(function(r){$('sent').textContent=r.ok?'ההסכם החתום נשלח לעסק.':'לא הצלחנו לשלוח אוטומטית. נא לשלוח את האישור בוואטסאפ.'})
+      .catch(function(){$('sent').textContent='לא הצלחנו לשלוח אוטומטית. נא לשלוח את האישור בוואטסאפ.'});
+  }else{
+    $('sent').textContent='כדי שהעסק יקבל את ההסכם החתום, נא ללחוץ על "שליחת אישור לעסק בוואטסאפ".';
+  }
+}
+</script>
+</body>
+</html>

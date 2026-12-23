@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>יצירת קישור הסכם ללקוח</title>
+<style>
+body{margin:0;background:#f4f6f8;color:#16222e;font-family:Heebo,"Segoe UI",Arial,sans-serif;line-height:1.6}
+.w{max-width:620px;margin:0 auto;padding:20px 14px 60px}
+.c{background:#fff;border:1px solid #d9e0e6;border-radius:10px;padding:18px;margin:14px 0}
+label{display:block;font-weight:600;margin:12px 0 4px}
+input,select,textarea{width:100%;padding:10px;border:1px solid #d9e0e6;border-radius:8px;font:inherit;background:#fff}
+button{font:inherit;padding:11px 18px;border-radius:8px;border:1px solid #0b5c8a;background:#0b5c8a;color:#fff;font-weight:600;cursor:pointer;margin:10px 8px 0 0}
+button.s{background:#fff;color:#0b5c8a}
+#out{word-break:break-all;background:#eef3f7;padding:10px;border-radius:8px;font-size:.9rem;direction:ltr;text-align:left}
+.n{color:#5b6b79;font-size:.9rem}
+</style>
+</head>
+<body><div class="w">
+<h1 style="font-size:1.3rem">יצירת קישור הסכם ללקוח</h1>
+<p class="n">ממלאים את פרטי הלקוח והשירות, מקבלים קישור אישי לשליחה בוואטסאפ. פרטי הלקוח והסכום נשמרים בתוך הקישור עצמו (אחרי סימן #) ולא נשלחים לשרת.</p>
+<div class="c">
+ <label>שם הלקוח</label><input id="n">
+ <label>תיאור השירות</label><textarea id="s" rows="2">תמיכה טכנית מרחוק במחשב ובמכשירים הביתיים: איתור ותיקון תקלות תוכנה, הגדרות ורשת</textarea>
+ <label>סכום (₪)</label><input id="a" inputmode="decimal" placeholder="לדוגמה 150">
+ <label>יחידת חיוב</label>
+ <select id="u"><option value="לשיחת תמיכה">לשיחת תמיכה</option><option value="לשעת עבודה">לשעת עבודה</option><option value="לחודש (מנוי)">לחודש (מנוי)</option><option value="חד פעמי">חד פעמי</option></select>
+ <label>מע"מ</label>
+ <select id="v"><option value="incl">כולל מע"מ</option><option value="excl">ללא מע"מ (יתווסף כדין)</option><option value="exempt">עוסק פטור, ללא מע"מ</option></select>
+ <label>מועד תשלום</label>
+ <select id="p"><option value="after">מיד בתום השירות</option><option value="before">לפני תחילת השירות</option><option value="week">עד 7 ימים מהשירות</option></select>
+ <label>שם העסק בהסכם</label><input id="b" value="AGAM פתרונות תקשורת ותשתיות">
+ <label>מספר עוסק / ח.פ. של העסק</label><input id="bn" inputmode="numeric" placeholder="יופיע בהסכם">
+ <label>עיר סמכות שיפוט</label><input id="j" value="באר שבע">
+ <label>הקישור תקף עד (תאריך, לא חובה)</label><input id="e" type="date">
+ <button id="mk">יצירת קישור</button>
+</div>
+<div class="c" id="res" style="display:none">
+ <div id="out"></div>
+ <button id="cp">העתקה</button><a id="wa" target="_blank" rel="noopener"><button class="s" type="button">שליחה בוואטסאפ</button></a>
+</div>
+</div>
+<script>
+function $(i){return document.getElementById(i)}
+function b64e(s){return btoa(unescape(encodeURIComponent(s))).replace(/\+/g,'-').replace(/\//g,'_').replace(/=+$/,'')}
+$('mk').onclick=function(){
+  var d={n:$('n').value.trim(),s:$('s').value.trim(),a:$('a').value.trim(),u:$('u').value,v:$('v').value,p:$('p').value,b:$('b').value.trim(),bn:$('bn').value.trim(),j:$('j').value.trim(),e:$('e').value};
+  if(!d.n||!d.s||!d.a||isNaN(parseFloat(d.a))){alert('נא למלא שם לקוח, תיאור שירות וסכום תקין');return}
+  if(!d.e)delete d.e;
+  var base=location.href.replace(/make\.html.*$/,'');
+  var url=base+'#d='+b64e(JSON.stringify(d));
+  $('out').textContent=url; $('res').style.display='block';
+  $('cp').onclick=function(){navigator.clipboard.writeText(url);this.textContent='הועתק'};
+  $('wa').href='https://wa.me/?text='+encodeURIComponent('שלום '+d.n+', מצורף קישור להסכם התמיכה מרחוק לחתימה דיגיטלית:\n'+url);
+};
+</script>
+</body></html>
